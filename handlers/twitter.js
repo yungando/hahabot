@@ -53,9 +53,8 @@ const mapPostContainer = async (tweet) => {
   if (tweet.media) {
     twitterPostContainer.addMediaGalleryComponents(
       (mediaGallery) => mediaGallery.addItems(
-        ...tweet.media.all.map(
-          (item) => (mediaGalleryItem) => mediaGalleryItem.setURL(item.url),
-        ),
+        ...tweet.media.all.slice(0, 10)
+          .map((item) => (mediaGalleryItem) => mediaGalleryItem.setURL(item.url)),
       ),
     );
   }
@@ -72,9 +71,8 @@ const mapPostContainer = async (tweet) => {
     if (tweet.quote.media) {
       twitterPostContainer.addMediaGalleryComponents(
         (mediaGallery) => mediaGallery.addItems(
-          ...tweet.quote.media.all.map(
-            (item) => (mediaGalleryItem) => mediaGalleryItem.setURL(item.url),
-          ),
+          ...tweet.quote.media.all.slice(0, 10)
+            .map((item) => (mediaGalleryItem) => mediaGalleryItem.setURL(item.url)),
         ),
       );
     }
